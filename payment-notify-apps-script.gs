@@ -113,7 +113,7 @@ function processFeedback(props, token, chatId) {
         'Asia/Yangon', 'yyyy-MM-dd HH:mm:ss');
     }
     const text = [
-      '💬 အကြံပြုချက် အသစ်', '',
+      '💬 App/Web မှ လာသော အကြံပြုချက် အသစ်', '',
       '👤 Username: ' + s('accountName'),
       '📧 Email: ' + s('email'),
       '🕐 အချိန်: ' + when, '',

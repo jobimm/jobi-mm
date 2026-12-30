@@ -245,6 +245,11 @@ function findProblem(id) {
 function doPost(e) {
   try {
     const update = JSON.parse(e.postData.contents);
+    const dedupe = CacheService.getScriptCache();
+    if (update.update_id && dedupe.get('upd_' + update.update_id)) {
+      return ContentService.createTextOutput('ok');
+    }
+    if (update.update_id) dedupe.put('upd_' + update.update_id, '1', 3600);
     const props = PropertiesService.getScriptProperties();
     const adminChatId = String(props.getProperty('ADMIN_CHAT_ID') || '');
     const cache = CacheService.getScriptCache();

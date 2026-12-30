@@ -377,7 +377,7 @@ function doPost(e) {
 
 // Run once manually after deploying as Web App + setting SERVICE_BOT_TOKEN.
 function setupServiceBot() {
-  const url = ScriptApp.getService().getUrl();
+  const url = 'https://script.google.com/macros/s/AKfycbwD__vJ9ZVW8DkGEG0OV7jzqkbc6ypI2OHOk1k2r1R_1vtvGzCskveTjlJ-qzQH9AVb9w/exec';
   Logger.log('Web app URL: ' + url);
   const hook = tgService('setWebhook', { url: url });
   if (hook) Logger.log('setWebhook: ' + hook.getContentText());
